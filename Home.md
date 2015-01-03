@@ -45,6 +45,11 @@ Before you proceed be sure to setup your local installation of the scripts direc
 ## (Re-) create database
 * Use the `managedb.py` script provided in the python scripts dir. Your new favorite command: `./managedb.py -f reset` - refer to `./managedb.py --help` for details
 
+## Schema Dump
+```
+pg_dump -U uht --schema-only --no-acl --exclude-table=schema_version uht > uht-persistence/src/main/resources/db/migration/V0_1/V0.1.01__Init_Schema.sql
+```
+
 # Release management
 
 ## Make a release
